@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-ink font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto max-w-site px-[18px] sm:px-7;
+  }
+
+  .btn-primary {
+    @apply inline-block rounded-pill bg-ink px-7 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-deep;
+  }
+
+  .btn-wa-white {
+    @apply inline-flex items-center gap-2 rounded-pill bg-white px-6 py-3 text-sm font-bold text-whatsapp-deep transition-transform duration-200 hover:-translate-y-0.5;
+  }
+
+  .btn-cart {
+    @apply w-full rounded-lg bg-ink py-2.5 text-[13px] font-semibold text-white transition-colors duration-200 hover:bg-primary-deep;
+  }
+}
+
+/* Scroll-reveal: element starts hidden, .in class (added on intersection) plays the animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
