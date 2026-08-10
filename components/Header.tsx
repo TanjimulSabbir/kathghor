@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useCart } from "./CartProvider";
 import MobileDrawer from "./MobileDrawer";
+import { useRouter } from "next/navigation";
 
 export default function Header() {
+        const router= useRouter();
   const { count } = useCart();
 
   return (
@@ -35,7 +37,7 @@ export default function Header() {
             <span className="text-[19px] text-ink">👤</span>
             Sign in
           </Link>
-          <div className="relative flex flex-col items-center gap-0.5 text-[11.5px] text-ink-soft">
+          <div className="relative flex flex-col items-center gap-0.5 text-[11.5px] text-ink-soft cursor-pointer" onClick={() => router.push("/cart")}>
             <span className="text-[19px] text-ink">🛒</span>
             Cart
             <span className="absolute -top-1 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">

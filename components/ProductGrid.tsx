@@ -23,7 +23,7 @@ export default function ProductGrid({
           )}
         </Reveal>
         <Reveal className="grid grid-cols-2 gap-3 min-[481px]:gap-[18px] min-[961px]:grid-cols-3 xl:grid-cols-4">
-          {products.map((product) => (
+          {products.slice(0, 8).map((product) => (
             <ProductCard key={product.sku} product={product} />
           ))}
         </Reveal>

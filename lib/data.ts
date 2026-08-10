@@ -442,6 +442,100 @@ export const products: Product[] = [
   },
 ];
 
+export const roomSections = [
+  {
+    title: "Popular in Living Room",
+    skus: ["KG-SF102", "KG-SF210", "KG-BK044", "KG-DC077"],
+  },
+  {
+    title: "Popular in Dining",
+    skus: ["KG-DN514","KG-SF102","KG-BK044", "KG-DC077"],
+  },
+  {
+    title: "Popular in Bedroom",
+    skus: ["KG-BD029","KG-SF102", "KG-DN514", "KG-WR311"],
+  },
+  {
+    title: "Popular in Office",
+    skus: ["KG-OF208", "KG-OC118","KG-SF210","KG-SF102"],
+  },
+];
+
+export const faqs = [
+  {
+    q: "How long does delivery take?",
+    a: "Most in-stock items arrive within 3 to 12 working days in Dhaka, depending on the piece — check the shipping note on each product page for its specific timeline. Custom orders are confirmed at the quote stage.",
+  },
+  {
+    q: "Do you deliver outside Dhaka?",
+    a: "Yes. We deliver furniture across Bangladesh. Delivery time and charges may vary depending on the location, product size, and delivery method.",
+  },
+  {
+    q: "How much is the delivery charge?",
+    a: "Delivery charges depend on the product, order size, and delivery location. The exact delivery cost will be confirmed before your order is finalized.",
+  },
+  {
+    q: "Is assembly included?",
+    a: "Yes. Larger pieces like beds, wardrobes, and dining sets are assembled on-site by our team at delivery. Smaller items like chairs and side tables usually arrive fully assembled.",
+  },
+  {
+    q: "Can you build a custom size?",
+    a: "Yes — send us a measurement, a reference photo, or a rough sketch over WhatsApp and we'll quote a custom piece, usually within 24–48 hours.",
+  },
+  {
+    q: "Can I customize the color or fabric?",
+    a: "Yes. Selected furniture can be customized with different colors, fabrics, finishes, and materials. Available options depend on the specific product.",
+  },
+  {
+    q: "What materials do you use?",
+    a: "We use carefully selected materials including solid wood, engineered wood, plywood, metal, premium fabrics, and other materials depending on the product design and requirements.",
+  },
+  {
+    q: "Can I see the furniture before ordering?",
+    a: "Yes. You can visit our showroom to view selected products, materials, colors, and finishes. You can also contact us to confirm showroom availability before visiting.",
+  },
+  {
+    q: "What payment methods do you accept?",
+    a: "We accept bKash, Nagad, bank transfer, and cash on delivery within Dhaka. Payment details are confirmed once your order is finalized over WhatsApp.",
+  },
+  {
+    q: "Do I need to pay an advance for custom orders?",
+    a: "Yes. Custom-made furniture generally requires an advance payment before production begins. The required amount will be confirmed when your custom order is finalized.",
+  },
+  {
+    q: "Can I cancel my order?",
+    a: "Orders can be cancelled before production or dispatch, subject to our cancellation policy. Custom-made orders may not be eligible for cancellation once production has started.",
+  },
+  {
+    q: "Can I return or exchange a product?",
+    a: "Return and exchange eligibility depends on the product and its condition. Please contact our support team as soon as possible if you receive a damaged, defective, or incorrect item.",
+  },
+  {
+    q: "What happens if my furniture arrives damaged?",
+    a: "Please notify our delivery team immediately and share photos or videos of the issue. We'll review the case and arrange the appropriate replacement, repair, or solution according to our policy.",
+  },
+  {
+    q: "Do you provide a warranty?",
+    a: "Every frame comes with a 3-year structural warranty against manufacturing defects. Upholstery and finish are covered for 1 year under normal use.",
+  },
+  {
+    q: "How can I take care of my furniture?",
+    a: "Keep furniture away from excessive moisture and direct sunlight, clean surfaces with suitable products, and avoid placing excessive weight on items beyond their intended use. Specific care instructions may vary by material.",
+  },
+  {
+    q: "How can I track my order?",
+    a: "Once your order is confirmed, we'll provide updates about production, dispatch, and delivery. You can also contact our support team through WhatsApp or phone for the latest order status.",
+  },
+  {
+    q: "Can I order furniture for my office or restaurant?",
+    a: "Absolutely. We provide furniture solutions for homes, offices, restaurants, cafes, hotels, and other commercial spaces. Bulk and project-based orders can be discussed with our team.",
+  },
+  {
+    q: "Do you offer bulk or corporate orders?",
+    a: "Yes. We offer bulk orders for offices, restaurants, hotels, apartments, and other commercial projects. Contact us with your requirements for a customized quotation.",
+  },
+];
+
 export function formatTaka(amount: number) {
   return `Tk ${amount.toLocaleString("en-BD")}`;
 }
