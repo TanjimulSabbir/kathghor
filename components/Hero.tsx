@@ -1,50 +1,49 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-import { siteConfig } from "@/lib/data";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
-import { 
-  Sparkles, 
-  ArrowRight, 
-  ShieldCheck, 
-  Truck, 
-  Star 
+import { siteConfig } from "@/lib/data";
+import {
+  ArrowRight,
+  Flame,
+  Leaf,
+  ShieldCheck,
+  Star,
+  Truck
 } from "lucide-react";
+import Image from "next/image";
 
 export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-bg border-b border-line/60">
       <div className="mx-auto grid max-w-site grid-cols-1 items-center gap-10 px-[18px] py-10 sm:px-7 min-[821px]:grid-cols-2 min-[821px]:py-16">
-        
         {/* LEFT COLUMN: TEXT CONTENT */}
         <div className="z-10 animate-reveal">
-          
-          {/* Badge */}
           <div className="mb-4 inline-flex items-center gap-2 rounded-pill bg-primary/10 border border-primary/20 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-primary">
-            <Sparkles className="h-3.5 w-3.5 text-primary" />
-            <span>New Collection 2026</span>
+            <Flame className="h-3.5 w-3.5 text-primary shrink-0" />
+            <span>Trending Solid Wood Designs</span>
           </div>
 
           {/* Headline */}
           <h1 className="mb-4 font-display text-[clamp(32px,4.5vw,52px)] font-bold leading-[1.12] text-ink tracking-tight">
             Solid wood furniture, <br className="hidden sm:inline" />
-            handcrafted in <span className="text-primary italic font-serif">Dhaka.</span>
+            handcrafted in{" "}
+            <span className="text-primary italic font-serif">Dhaka.</span>
           </h1>
 
           {/* Description */}
           <p className="mb-7 max-w-[460px] text-sm sm:text-base text-ink-soft leading-relaxed">
-            Sofas, beds, and dining sets built to last — honest artisan pricing, free delivery across Dhaka, and a 3-year warranty on every frame.
+            Sofas, beds, and dining sets built to last — honest artisan pricing,
+            free delivery across Dhaka, and a 3-year warranty on every frame.
           </p>
 
           {/* Action Buttons */}
           <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-9">
             {/* Primary CTA */}
-            <a 
-              href="#products" 
+            <a
+              href="#products"
               className="group inline-flex items-center gap-2.5 bg-primary hover:bg-primary-deep text-white font-semibold text-xs sm:text-sm px-6 py-3.5 rounded-pill shadow-card transition-all duration-200"
             >
-              <span>Explore Collection</span>
+              <span>Browse Furniture</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </a>
 
@@ -55,8 +54,8 @@ export default function Hero() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-white hover:bg-bg border border-line text-ink font-semibold text-xs sm:text-sm px-5 py-3.5 rounded-pill shadow-sm transition-all duration-200"
             >
-              <WhatsAppIcon className="h-4 w-4 text-whatsapp fill-current" />
-              <span>Custom Quote</span>
+              <WhatsAppIcon className="h-4 w-4 text-whatsapp fill-current shrink-0" />
+              <span>Custom Design Order</span>
             </a>
           </div>
 
@@ -71,11 +70,10 @@ export default function Hero() {
               <span className="font-medium">Free Dhaka Shipping</span>
             </div>
             <div className="hidden sm:flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-amber-600 shrink-0" />
+              <Leaf className="h-4 w-4 text-green-600 shrink-0" />
               <span className="font-medium">100% Solid Wood</span>
             </div>
           </div>
-
         </div>
 
         {/* RIGHT COLUMN: HERO IMAGE WITH FLOATING BADGES */}
@@ -100,7 +98,9 @@ export default function Hero() {
               <div className="flex items-center gap-1 text-xs font-bold text-ink">
                 <span>4.9 / 5.0 Rating</span>
               </div>
-              <p className="text-[11px] text-ink-soft">Over 500+ happy homes in Dhaka</p>
+              <p className="text-[11px] text-ink-soft">
+                Over 500+ happy homes in Dhaka
+              </p>
             </div>
           </div>
 
@@ -109,9 +109,7 @@ export default function Hero() {
             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>Artisan Crafted</span>
           </div>
-
         </div>
-
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import { siteConfig } from "@/lib/data";
-import { Phone, MessageCircle, HelpCircle, Mail, Sparkles } from "lucide-react";
+import { Phone, MessageCircle, HelpCircle, Mail, Truck } from "lucide-react";
 
 export default function TopBar() {
   return (
@@ -47,7 +47,7 @@ export default function TopBar() {
 
           {/* Free Delivery Tag */}
           <div className="flex items-center gap-1.5 rounded-pill bg-white/[0.04] px-3 py-1 border border-white/5 text-footer-text">
-            <Sparkles className="h-3.5 w-3.5 text-sage" />
+            <Truck className="h-3.5 w-3.5 text-sage" />
             <span className="text-[11px] font-medium tracking-wide uppercase text-stone-200">
               Free delivery in Dhaka
             </span>

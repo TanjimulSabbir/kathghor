@@ -109,7 +109,7 @@ export default function Testimonials() {
                       {t.name}
                     </span>
                     {t.verified && (
-                      <CheckCircle2 className="h-3.5 w-3.5 text-sage shrink-0" title="Verified Customer" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-sage shrink-0"  />
                     )}
                   </div>
                   <span className="block text-[11px] text-ink-soft truncate">

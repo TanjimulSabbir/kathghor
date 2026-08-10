@@ -30,24 +30,26 @@ function FooterColumn({
   return (
     <div>
       <h4 className="mb-4 text-[13.5px] font-semibold text-white">{heading}</h4>
-      {links.map((link) => (
-        <a
-          key={link.label}
-          href={link.href}
-          target={link.external ? "_blank" : undefined}
-          rel={link.external ? "noopener noreferrer" : undefined}
-          className="block py-1.5 text-[13px] text-footer-muted transition-colors hover:text-white"
-        >
-          {link.label}
-        </a>
-      ))}
+      <div className="flex flex-col gap-1.5">
+        {links.map((link) => (
+          <a
+            key={link.label}
+            href={link.href}
+            target={link.external ? "_blank" : undefined}
+            rel={link.external ? "noopener noreferrer" : undefined}
+            className="py-1 text-[13px] text-footer-muted transition-colors hover:text-white"
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
     </div>
   );
 }
 
 export default function Footer() {
   return (
-    <footer className="mt-5 bg-footer text-footer-text" id="contact">
+    <footer className="mt-5 bg-footer text-footer-text border-t border-footer-border" id="contact">
       <div className="wrap grid grid-cols-1 gap-9 pt-[52px] pb-10 min-[521px]:grid-cols-2 min-[821px]:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
           <div className="mb-3.5 flex items-center gap-0.5 font-display text-[23px] font-bold text-white">
@@ -60,14 +62,14 @@ export default function Footer() {
             <a
               href="#"
               aria-label="Facebook"
-              className="flex h-[34px] w-[34px] items-center justify-center rounded-full border border-footer-icon text-sm transition-colors hover:border-primary hover:bg-primary"
+              className="flex h-[34px] w-[34px] items-center justify-center rounded-full border border-footer-icon text-sm text-footer-muted transition-colors hover:border-primary hover:bg-primary hover:text-white"
             >
               f
             </a>
             <a
               href="#"
               aria-label="Instagram"
-              className="flex h-[34px] w-[34px] items-center justify-center rounded-full border border-footer-icon text-sm transition-colors hover:border-primary hover:bg-primary"
+              className="flex h-[34px] w-[34px] items-center justify-center rounded-full border border-footer-icon text-sm text-footer-muted transition-colors hover:border-primary hover:bg-primary hover:text-white"
             >
               ◎
             </a>
@@ -88,9 +90,25 @@ export default function Footer() {
         <FooterColumn heading="Information" links={infoLinks} />
       </div>
 
-      <div className="wrap flex flex-wrap justify-between gap-2.5 border-t border-footer-border py-5 text-[12.5px] text-footer-subtle">
-        <div>© 2026 Kathghor Furniture. All rights reserved.</div>
-        <div>{siteConfig.hours}</div>
+      {/* Bottom Footer Bar */}
+      <div className="border-t border-footer-border py-5 text-[12.5px] text-footer-subtle">
+        <div className="wrap flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+          <div>© 2026 Kathghor Furniture. All rights reserved.</div>
+          
+          {/* Developer Credit */}
+          <div className="text-footer-muted text-[12px]">
+            Designed & Developed by{" "}
+            <span className="font-medium text-footer-text hover:text-primary transition-colors cursor-pointer">
+              Tanjimul Sabbir
+            </span>{" "}
+            &{" "}
+            <span className="font-medium text-footer-text hover:text-primary transition-colors cursor-pointer">
+              Ronit Rubayet
+            </span>
+          </div>
+
+          <div>{siteConfig.hours}</div>
+        </div>
       </div>
     </footer>
   );
