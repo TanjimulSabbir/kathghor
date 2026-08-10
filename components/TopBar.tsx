@@ -3,7 +3,7 @@ import { Phone, MessageCircle, HelpCircle, Mail, Truck } from "lucide-react";
 
 export default function TopBar() {
   return (
-    <div className="bg-ink text-[12px] text-footer-text border-b border-footer-border tracking-wide">
+    <div className="bg-ink text-[10px] md:text-[11px] text-footer-text border-b border-footer-border tracking-wide">
       <div className="wrap flex flex-wrap items-center justify-between gap-2 py-2.5 px-4">
         {/* Left Navigation Links */}
         <div className="hidden items-center gap-6 min-[821px]:flex">
@@ -42,13 +42,13 @@ export default function TopBar() {
             className="flex items-center gap-1.5 transition-colors duration-200 hover:text-white text-white/90"
           >
             <Phone className="h-3.5 w-3.5 text-primary" />
-            <span>{siteConfig.phone}</span>
+            <span className="text-[10px] md:text-[11px]">{siteConfig.phone}</span>
           </a>
 
           {/* Free Delivery Tag */}
           <div className="flex items-center gap-1.5 rounded-pill bg-white/[0.04] px-3 py-1 border border-white/5 text-footer-text">
             <Truck className="h-3.5 w-3.5 text-sage" />
-            <span className="text-[11px] font-medium tracking-wide uppercase text-stone-200">
+            <span className="text-[10px] md:text-[11px] font-medium tracking-wide uppercase text-stone-200">
               Free delivery in Dhaka
             </span>
           </div>

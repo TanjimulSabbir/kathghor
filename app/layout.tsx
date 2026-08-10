@@ -9,6 +9,7 @@ import Header from "@/components/Header";
 import MegaNav from "@/components/MegaNav";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import { HomeMetadata } from "@/lib/home-meta-data";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -24,11 +25,7 @@ const inter = Inter({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "Kathghor — Buy Furniture Online in Bangladesh",
-  description:
-    "Solid wood sofas, beds, and dining sets made in Dhaka. Free delivery across Dhaka, 3-year warranty on every frame.",
-};
+export const metadata: Metadata = HomeMetadata;
 
 export default function RootLayout({
   children,

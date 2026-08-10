@@ -6,9 +6,10 @@ import {
   ArrowRight,
   Flame,
   Leaf,
+  Palette,
   ShieldCheck,
   Star,
-  Truck
+  Truck,
 } from "lucide-react";
 import Image from "next/image";
 
@@ -52,10 +53,10 @@ export default function Hero() {
               href={siteConfig.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-white hover:bg-bg border border-line text-ink font-semibold text-xs sm:text-sm px-5 py-3.5 rounded-pill shadow-sm transition-all duration-200"
+              className="inline-flex items-center justify-center gap-2 bg-white hover:bg-bg border border-line text-ink font-semibold text-xs sm:text-sm px-4 sm:px-5 py-3.5 rounded-pill shadow-sm transition-all duration-200 whitespace-nowrap"
             >
-              <WhatsAppIcon className="h-4 w-4 text-whatsapp fill-current shrink-0" />
-              <span>Custom Design Order</span>
+              <Palette className="h-4 w-4 text-primary shrink-0" />
+              <span>Customization</span>
             </a>
           </div>
 
@@ -63,7 +64,7 @@ export default function Hero() {
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-6 border-t border-line/80 text-xs text-ink-soft">
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
-              <span className="font-medium">3-Year Frame Warranty</span>
+              <span className="font-medium">3 Years of Warranty</span>
             </div>
             <div className="flex items-center gap-2">
               <Truck className="h-4 w-4 text-sage shrink-0" />

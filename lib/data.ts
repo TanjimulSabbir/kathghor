@@ -111,13 +111,30 @@ export const categoryPages: { slug: string; title: string; parent: string }[] = 
   { slug: "accessories", title: "Accessories", parent: "Shop" },
 ];
 
-export const trustItems = [
-  { icon: "🚚", title: "Free Delivery", subtitle: "Anywhere in Dhaka" },
-  { icon: "🛡️", title: "3 Year Warranty", subtitle: "On every frame" },
-  { icon: "🪵", title: "Solid Wood", subtitle: "No particle board" },
-  { icon: "💬", title: "WhatsApp Support", subtitle: "Real replies, fast" },
-];
+import { Truck, ShieldCheck, TreePine, MessageCircle } from "lucide-react";
 
+export const trustItems = [
+  {
+    icon: Truck,
+    title: "Free Delivery",
+    subtitle: "Anywhere in Dhaka",
+  },
+  {
+    icon: ShieldCheck,
+    title: "3 Years of Warranty",
+    subtitle: "On every frame",
+  },
+  {
+    icon: TreePine,
+    title: "100% Solid Wood",
+    subtitle: "No particle board",
+  },
+  {
+    icon: MessageCircle,
+    title: "WhatsApp Support",
+    subtitle: "Real replies, fast",
+  },
+];
 export type Category = {
   label: string;
   image: string;
