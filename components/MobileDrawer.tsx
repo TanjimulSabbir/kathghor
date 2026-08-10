@@ -1,14 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { megaNav, siteConfig } from "@/lib/data";
 import WhatsAppIcon from "./WhatsAppIcon";
-import { Menu, X, ChevronDown, PhoneCall, Sparkles } from "lucide-react";
+import { Menu, X, ChevronDown, Sparkles } from "lucide-react";
 
 export default function MobileDrawer() {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
+
+  // Prevent background scrolling when drawer is open
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   const toggleExpanded = (label: string) => {
     setExpanded((prev) => {
@@ -35,17 +47,17 @@ export default function MobileDrawer() {
         <Menu className="h-5 w-5" />
       </button>
 
-      {/* Backdrop Overlay with Glassmorphism */}
+      {/* Backdrop Overlay with High Z-Index & Glassmorphism */}
       <div
-        className={`fixed inset-0 z-[290] bg-ink/50 backdrop-blur-sm transition-opacity duration-300 ${
+        className={`fixed inset-0 z-[998] bg-ink/50 backdrop-blur-sm transition-opacity duration-300 ${
           open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
         onClick={closeDrawer}
       />
 
-      {/* Drawer Container */}
+      {/* Drawer Container (Highest Z-Index) */}
       <aside
-        className={`fixed left-0 top-0 z-[300] flex h-full w-[310px] max-w-[85vw] flex-col bg-white shadow-panel transition-transform duration-300 ease-out ${
+        className={`fixed left-0 top-0 z-[999] flex h-screen w-[310px] max-w-[85vw] flex-col bg-white shadow-2xl transition-transform duration-300 ease-out ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -68,7 +80,7 @@ export default function MobileDrawer() {
         </div>
 
         {/* Scrollable Navigation Body */}
-        <div className="flex-1 overflow-y-auto px-4 py-3 z-50">
+        <div className="flex-1 overflow-y-auto px-4 py-3">
           <nav className="flex flex-col gap-1">
             {megaNav.map((item) => {
               if (!item.columns) {
@@ -151,7 +163,6 @@ export default function MobileDrawer() {
 
         {/* Sticky Footer CTAs */}
         <div className="border-t border-line p-4 bg-bg/50 shrink-0 space-y-2.5">
-          {/* Main WhatsApp CTA */}
           <a
             href={siteConfig.whatsapp}
             target="_blank"
@@ -162,13 +173,11 @@ export default function MobileDrawer() {
             <span>Message on WhatsApp</span>
           </a>
 
-          {/* Quick Call Direct Badge */}
           <div className="flex items-center justify-center gap-1.5 text-[11px] text-ink-soft pt-1">
             <Sparkles className="h-3 w-3 text-amber-500 shrink-0" />
             <span>Solid wood furniture, Dhaka</span>
           </div>
         </div>
-
       </aside>
     </>
   );
