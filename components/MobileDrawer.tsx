@@ -2,11 +2,26 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { mobileNavLinks, siteConfig } from "@/lib/data";
+import { megaNav, siteConfig } from "@/lib/data";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function MobileDrawer() {
   const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState<Set<string>>(new Set());
+
+  const toggleExpanded = (label: string) => {
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(label)) {
+        next.delete(label);
+      } else {
+        next.add(label);
+      }
+      return next;
+    });
+  };
+
+  const closeDrawer = () => setOpen(false);
 
   return (
     <>
@@ -23,7 +38,7 @@ export default function MobileDrawer() {
         className={`fixed inset-0 z-[290] bg-ink/40 transition-opacity ${
           open ? "block" : "hidden"
         }`}
-        onClick={() => setOpen(false)}
+        onClick={closeDrawer}
       />
 
       {/* drawer */}
@@ -39,37 +54,89 @@ export default function MobileDrawer() {
           <button
             className="text-[22px] text-ink-soft"
             aria-label="Close menu"
-            onClick={() => setOpen(false)}
+            onClick={closeDrawer}
           >
             ✕
           </button>
         </div>
 
-        <nav className="flex flex-col gap-0.5">
-          {mobileNavLinks.map((link) =>
-            link.href.startsWith("#") ? (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="border-b border-line py-[13px] px-[10px] text-[15px] font-semibold text-ink"
-              >
-                {link.label}
-              </a>
-            ) : (
-              <Link
-                key={link.label}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="border-b border-line py-[13px] px-[10px] text-[15px] font-semibold text-ink"
-              >
-                {link.label}
-              </Link>
-            )
-          )}
-        </nav>
+        <nav className="flex flex-col">
+          {megaNav.map((item) => {
+            if (!item.columns) {
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={closeDrawer}
+                  className="border-b border-line py-[13px] px-[10px] text-[15px] font-semibold text-ink"
+                >
+                  {item.label}
+                </Link>
+              );
+            }
 
-        <a
+            const isExpanded = expanded.has(item.label);
+
+            return (
+              <div key={item.label} className="border-b border-line">
+                <button
+                  onClick={() => toggleExpanded(item.label)}
+                  aria-expanded={isExpanded}
+                  className="flex w-full items-center justify-between py-[13px] px-[10px] text-[15px] font-semibold text-ink"
+                >
+                  {item.label}
+                  <span
+                    className={`text-[10px] text-ink-soft transition-transform duration-200 ${
+                      isExpanded ? "rotate-180" : ""
+                    }`}
+                  >
+                    ▾
+                  </span>
+                </button>
+
+                <div
+                  className={`grid transition-all duration-300 ease-in-out ${
+                    isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="flex flex-col gap-3 px-[10px] pb-3.5">
+                      {item.columns.map((col) => (
+                        <div key={col.heading}>
+                          <h4 className="mb-1.5 text-[11px] uppercase tracking-wide text-primary-deep">
+                            {col.heading}
+                          </h4>
+                          <div className="flex flex-col">
+                            {col.links.map((link) => (
+                              <Link
+                                key={link.label}
+                                href={link.href}
+                                onClick={closeDrawer}
+                                className="py-1.5 text-[13.5px] text-ink-soft"
+                              >
+                                {link.label}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+
+          <a
+            href="#contact"
+            onClick={closeDrawer}
+            className="border-b border-line py-[13px] px-[10px] text-[15px] font-semibold text-ink"
+          >
+            Contact Us
+          </a>
+        </nav>
+<a
+        
           href={siteConfig.whatsapp}
           target="_blank"
           rel="noopener noreferrer"
